@@ -52,7 +52,7 @@ object DeepSeekAdapter {
             if (t.length > 20) {
                 val r = android.graphics.Rect()
                 node.getBoundsInScreen(r)
-                out.add(r.bottom.toString() + "to" + t.toString())
+                out.add(r.bottom to t.toString())
             }
         }
         for (i in 0 until node.childCount) node.getChild(i)?.let { collect(it, out, depth + 1) }
