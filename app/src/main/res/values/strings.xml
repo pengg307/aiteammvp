@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">TeamTalk</string>
+    <string name="service_desc">Read DeepSeek replies and inject questions. Local use only.</string>
+</resources>
