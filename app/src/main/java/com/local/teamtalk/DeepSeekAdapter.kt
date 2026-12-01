@@ -49,7 +49,11 @@ object DeepSeekAdapter {
         val cls = node.className?.toString() ?: ""
         if (cls.contains("TextView") || cls.contains("EditText")) return
         node.text?.let { t ->
-            if (t.length > 20) out.add(node.boundsInScreen.bottom to t.toString())
+            if (t.length > 20) {
+                val r = android.graphics.Rect()
+                node.getBoundsInScreen(r)
+                out.add(r.bottom.toString() + "to" + t.toString())
+            }
         }
         for (i in 0 until node.childCount) node.getChild(i)?.let { collect(it, out, depth + 1) }
     }
