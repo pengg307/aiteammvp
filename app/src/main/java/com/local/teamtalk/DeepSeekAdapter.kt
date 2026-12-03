@@ -19,7 +19,7 @@ object DeepSeekAdapter {
         val stack = ArrayDeque<AccessibilityNodeInfo>()
         stack.add(root)
         var visited = 0
-        while (stack.isNotEmpty() && visited < 800) {
+        while (stack.isNotEmpty() && visited < 3000) {
             val n = stack.removeFirst(); visited++
             val cls = n.className?.toString() ?: ""
             if (n.isEditable || cls.contains("EditText", ignoreCase = true)) {
@@ -28,11 +28,12 @@ object DeepSeekAdapter {
             }
             for (i in 0 until n.childCount) n.getChild(i)?.let { stack.add(it) }
         }
+        ChatLog.d("search exhausted: visited=$visited nodes")
         return null
     }
 
     private fun dumpTree(node: AccessibilityNodeInfo, depth: Int) {
-        if (depth > 10) return
+        if (depth > 30) return
         val r = android.graphics.Rect()
         node.getBoundsInScreen(r)
         ChatLog.d("  ".repeat(depth) + "cls=${node.className} id=${node.viewIdResourceName} " +
@@ -68,7 +69,7 @@ object DeepSeekAdapter {
     private fun collect(node: AccessibilityNodeInfo, out: MutableList<Pair<Int,String>>, depth: Int) {
         if (depth > 40) return
         val cls = node.className?.toString() ?: ""
-        if (cls.contains("TextView") || cls.contains("EditText")) return
+        // 修复：原来这里逻辑是反的（跳过文本节点），现在改为只在文本节点收集
         node.text?.let { t ->
             if (t.length > 20) {
                 val r = android.graphics.Rect()
