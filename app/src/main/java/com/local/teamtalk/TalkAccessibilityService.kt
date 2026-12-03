@@ -34,7 +34,7 @@ class TalkAccessibilityService : AccessibilityService() {
 
         when (step) {
             1 -> tryInject(root)
-            2 -> tryReadResponse(step2Root = root)
+            2 -> tryReadResponse(root)
         }
     }
 
