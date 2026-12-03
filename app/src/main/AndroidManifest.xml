@@ -9,13 +9,6 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
-        <!-- 原有的，保留 -->
-        <package android:name="com.deepseek.chat" />
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent>
-
         <!-- 新追加的，与package/intent平级 -->
         <package android:name="com.deepseek.chat.lite" />
         <package android:name="com.larus.nova" />
